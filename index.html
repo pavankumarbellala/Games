@@ -373,7 +373,29 @@ Enter
 
 </div>
 
+<div id="namesScreen" class="screen hidden">
+<div class="card">
+<h1>💖 People Close To Your Heart 💖</h1>
+
+<p>
+Enter 5 people who are special to you.
+</p>
+
+<input id="p1" placeholder="Person 1">
+<input id="p2" placeholder="Person 2">
+<input id="p3" placeholder="Person 3">
+<input id="p4" placeholder="Person 4">
+<input id="p5" placeholder="Person 5">
+
+<button onclick="saveNames()">
+Start Journey ❤️
+</button>
+
+</div>
+</div>
+
 <div id="gameScreen" class="screen hidden">
+
 
 <div id="mascot" class="mascot">
 🐶
@@ -459,6 +481,32 @@ h.style.animationDuration=
 (5+Math.random()*5)+"s";
 document.body.appendChild(h);
 }
+
+/* ADD THIS HERE */
+
+function startGame(){
+
+userName =
+document.getElementById("username").value;
+
+if(!userName.trim()){
+
+alert("Please enter your name ❤️");
+return;
+
+}
+
+document
+.getElementById("introScreen")
+.classList.add("hidden");
+
+document
+.getElementById("namesScreen")
+.classList.remove("hidden");
+
+}
+
+/* EXISTING FUNCTION */
 
 function saveNames(){
 
