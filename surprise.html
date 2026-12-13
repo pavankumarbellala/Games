@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Special For You ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(135deg,#ffb6d5,#ffd9ec,#ffeef5);
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.hidden{
+display:none;
+}
+
+/* CURTAIN */
+
+#curtainScreen{
+background:#000;
+overflow:hidden;
+}
+
+.curtain{
+position:absolute;
+width:50%;
+height:100%;
+background:linear-gradient(to right,#7a0000,#d60000);
+top:0;
+transition:3s ease-in-out;
+z-index:5;
+}
+
+.left{
+left:0;
+}
+
+.right{
+right:0;
+}
+
+.open-left{
+transform:translateX(-100%);
+}
+
+.open-right{
+transform:translateX(100%);
+}
+
+.message{
+z-index:2;
+color:white;
+text-align:center;
+}
+
+.message h1{
+font-size:4rem;
+animation:glow 2s infinite;
+}
+
+@keyframes glow{
+50%{
+text-shadow:0 0 20px pink;
+}
+}
+
+/* MAIN */
+
+#introScreen{
+background:linear-gradient(135deg,#ffd9e8,#fff5fb);
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+width:90%;
+max-width:500px;
+text-align:center;
+}
+
+.card h1{
+color:#ff4c8b;
+margin-bottom:15px;
+}
+
+.card p{
+margin-bottom:20px;
+color:#555;
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:2px solid pink;
+font-size:18px;
+margin-bottom:20px;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 8s linear infinite;
+opacity:.5;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-120px);
+}
+}
+
+/* GAME */
+
+#gameScreen{
+background:linear-gradient(135deg,#fff0f8,#ffe6f0);
+padding:20px;
+text-align:center;
+}
+
+.mascot{
+font-size:90px;
+}
+
+.question{
+font-size:28px;
+margin:15px;
+color:#ff4081;
+font-weight:bold;
+}
+
+.timer{
+font-size:32px;
+color:#ff0062;
+font-weight:bold;
+margin:20px;
+}
+
+.options{
+display:flex;
+flex-direction:column;
+gap:12px;
+width:90%;
+max-width:400px;
+}
+
+.option{
+padding:14px;
+background:white;
+border-radius:15px;
+border:2px solid pink;
+cursor:pointer;
+transition:.3s;
+}
+
+.option.selected{
+background:#ff7db4;
+color:white;
+}
+
+.eliminated{
+margin-top:20px;
+font-size:24px;
+color:red;
+font-weight:bold;
+}
+
+/* WINNER */
+
+#winnerScreen{
+background:linear-gradient(
+135deg,
+#ff76b6,
+#ff9bd1,
+#ffd700,
+#fff
+);
+text-align:center;
+}
+
+.winner{
+font-size:72px;
+font-weight:bold;
+background:linear-gradient(90deg,#ff0066,#ff9900);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:zoom 1s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.finalmsg{
+max-width:800px;
+padding:25px;
+font-size:22px;
+line-height:1.6;
+color:#333;
+}
+
+.confetti{
+position:absolute;
+font-size:30px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+}
+100%{
+transform:translateY(120vh);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="curtainScreen" class="screen">
+
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+
+<div class="message">
+<h1>❤️ Welcome Cutiepie ❤️</h1>
+<p>A special surprise is waiting...</p>
+</div>
+
+</div>
+
+
+<div id="introScreen" class="screen hidden">
+
+<div class="card">
+
+<h1>Hello Darling 💕</h1>
+
+<p>
+Enter your name and let's begin this cute journey.
+</p>
+
+<input
+id="username"
+placeholder="Enter your name ❤️"
+/>
+
+<button onclick="startGame()">
+Enter
+</button>
+
+</div>
+
+</div>
+
+<div id="gameScreen" class="screen hidden">
+
+<div id="mascot" class="mascot">
+🐶
+</div>
+
+<div id="roundTitle" class="question">
+Select your favorites
+</div>
+
+<div id="timer" class="timer">
+30
+</div>
+
+<div id="options" class="options">
+
+</div>
+
+<div id="eliminated" class="eliminated"></div>
+
+</div>
+
+
+<div id="winnerScreen" class="screen hidden">
+
+<h1>🏆 Final Result 🏆</h1>
+
+<div id="winnerName" class="winner">
+
+</div>
+
+<div class="finalmsg">
+
+<p id="summary"></p>
+
+<br>
+
+<button onclick="sendResults()">
+📧 Send Results To Pavan
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const names=[
+"Lilly",
+"Durga",
+"Bharathi",
+"Sathyanarayana",
+"Pavan"
+];
+
+let currentNames=[...names];
+let round=0;
+let neededSelections=4;
+let timer=30;
+let interval=null;
+let userName="";
+let gameHistory=[];
+
+setTimeout(()=>{
+
+document.querySelector('.left')
+.classList.add('open-left');
+
+document.querySelector('.right')
+.classList.add('open-right');
+
+setTimeout(()=>{
+document
+.getElementById('curtainScreen')
+.classList.add('hidden');
+
+document
+.getElementById('introScreen')
+.classList.remove('hidden');
+},2500);
+
+},1500);
+
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=
+(5+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+
+function startGame(){
+
+userName=
+document.getElementById("username").value;
+
+if(!userName.trim()){
+alert("Please enter your name ❤️");
+return;
+}
+
+document
+.getElementById("introScreen")
+.classList.add("hidden");
+
+document
+.getElementById("gameScreen")
+.classList.remove("hidden");
+
+startRound();
+
+}
+
+function startRound() {
+
+document.getElementById('eliminated').innerHTML="";
+
+const mascot =
+(currentNames.length % 2 === 0)
+? "🐱"
+: "🐶";
+
+document.getElementById("mascot").innerHTML = mascot;
+
+document.getElementById("roundTitle").innerHTML =
+`${mascot} Select ${neededSelections} out of ${currentNames.length}`;
+
+const optionsDiv =
+document.getElementById("options");
+
+optionsDiv.innerHTML = "";
+
+let selected=[];
+
+currentNames.forEach(name=>{
+
+const div=document.createElement("div");
+
+div.className="option";
+
+div.innerHTML=name;
+
+div.onclick=()=>{
+
+if(div.classList.contains("selected")){
+div.classList.remove("selected");
+
+selected =
+selected.filter(x=>x!==name);
+
+return;
+}
+
+if(selected.length >= neededSelections)
+return;
+
+div.classList.add("selected");
+
+selected.push(name);
+
+if(selected.length === neededSelections){
+
+setTimeout(()=>{
+
+finishRound(selected);
+
+},500);
+
+}
+
+};
+
+optionsDiv.appendChild(div);
+
+});
+
+startTimer();
+
+}
+
+function startTimer(){
+
+clearInterval(interval);
+
+timer=30;
+
+document.getElementById("timer").innerHTML =
+timer + " s";
+
+interval=setInterval(()=>{
+
+timer--;
+
+document.getElementById("timer").innerHTML =
+timer + " s";
+
+if(timer<=0){
+
+clearInterval(interval);
+
+autoSelect();
+
+}
+
+},1000);
+
+}
+
+function autoSelect(){
+
+const selected=
+currentNames.slice(0,neededSelections);
+
+finishRound(selected);
+
+}
+
+function finishRound(selected){
+
+clearInterval(interval);
+
+const eliminated =
+currentNames.filter(
+x=>!selected.includes(x)
+);
+
+if(eliminated.length){
+
+gameHistory.push({
+round:round+1,
+eliminated:eliminated[0]
+});
+
+document.getElementById("eliminated").innerHTML =
+`🥺 ${eliminated[0]} got eliminated`;
+
+}
+
+setTimeout(()=>{
+
+currentNames=[...selected];
+
+round++;
+
+if(currentNames.length===1){
+
+showWinner();
+
+return;
+
+}
+
+neededSelections--;
+
+startRound();
+
+},2000);
+
+}
+
+function showWinner(){
+
+document
+.getElementById("gameScreen")
+.classList.add("hidden");
+
+document
+.getElementById("winnerScreen")
+.classList.remove("hidden");
+
+const winner=currentNames[0];
+
+document
+.getElementById("winnerName")
+.innerHTML=winner;
+
+let summary=`
+
+🌸 Dear ${userName},
+
+Life is beautiful because of all the amazing
+people around us.
+
+`;
+
+gameHistory.forEach(item=>{
+
+summary +=
+`${item.eliminated} was eliminated in Round ${item.round}. `;
+
+});
+
+summary += `
+
+❤️ After all rounds were completed,
+${winner} remained until the very end.
+
+This doesn't mean the others are less important.
+
+Everyone deserves love, care, respect and appreciation.
+
+However, based on your choices today,
+${winner} seems to hold a special place
+in your heart.
+
+Keep valuing everyone,
+stay kind,
+stay grateful,
+and keep spreading happiness.
+
+You are a wonderful person ✨💕
+
+`;
+
+document
+.getElementById("summary")
+.innerText=summary;
+
+createConfetti();
+
+}
+
+function createConfetti(){
+
+const emojis=[
+"🎉",
+"✨",
+"💖",
+"💕",
+"🌸",
+"🎊",
+"❤️"
+];
+
+for(let i=0;i<100;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+
+c.innerHTML=
+emojis[Math.floor(
+Math.random()*emojis.length
+)];
+
+c.style.left=
+Math.random()*100+"vw";
+
+c.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+function sendResults(){
+
+const winner=currentNames[0];
+
+let text=`
+Name: ${userName}
+
+Winner: ${winner}
+
+`;
+
+gameHistory.forEach(item=>{
+
+text +=
+`Round ${item.round}: Eliminated ${item.eliminated}\n`;
+
+});
+
+alert(
+"Results are ready to be shared with Pavan.\n\n" +
+"To actually email them, connect this page to EmailJS, Formspree, or your own backend service."
+);
+
+console.log(text);
+
+}
+
+/* END OF SCRIPT */
+</script>
+
+</body>
+</html>
