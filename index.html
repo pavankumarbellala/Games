@@ -636,23 +636,30 @@ backgrounds[Math.min(round, backgrounds.length-1)];
 
 /* MASCOT */
 
+const mascots = [
+"💖",
+"🌸",
+"🧸",
+"✨",
+"💕",
+"🎀",
+"😍"
+];
+
 const mascot =
-(currentNames.length % 2 === 0)
-? "🐱"
-: "🐶";
+mascots[Math.floor(Math.random() * mascots.length)];
 
 document.getElementById("mascot").innerHTML = mascot;
 
-const questions=[
+const questions = [
 
-"🐶 Which 4 people would you never want to lose from your life?",
+"🎡💕 Which 4 people would make every trip unforgettable?",
 
-"🐱 During your darkest days, which 3 people would you trust the most?",
+"🌙✨ During your toughest moments, which 3 people would always stay beside you?",
 
-"🦊 If only 2 could remain in your story, who would they be?",
+"🧸💫 If only 2 people could stay in your life's favorite chapter, who would they be?",
 
-"💖 Deep down, who holds the most special place in your heart always?"
-
+"💖👑 When your heart speaks honestly, who comes to mind first?"
 ];
 
 document.getElementById("roundTitle").innerHTML =
