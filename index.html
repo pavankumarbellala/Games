@@ -860,8 +860,7 @@ rankingHTML += `
 document
 .getElementById("winnerName")
 .innerHTML = rankingHTML;
-
-let rankingHTML = "";
+	
 
 let summary=`
 
@@ -872,12 +871,6 @@ people around us.
 
 `;
 
-gameHistory.forEach(item=>{
-
-summary +=
-`${item.eliminated} was eliminated in Round ${item.round}. `;
-
-});
 
 summary = `
 🚨 Investigation Complete 🚨
