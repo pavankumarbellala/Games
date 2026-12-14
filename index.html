@@ -34,21 +34,35 @@ flex-direction:column;
 display:none;
 }
 
-/* CURTAIN */
+/* THEATRE CURTAIN */
 
 #curtainScreen{
-background:#000;
+background:radial-gradient(circle,#3a0d1f,#120012);
 overflow:hidden;
+position:relative;
 }
 
 .curtain{
 position:absolute;
+top:0;
 width:50%;
 height:100%;
-background:linear-gradient(to right,#7a0000,#d60000);
-top:0;
-transition:3s ease-in-out;
-z-index:5;
+z-index:10;
+
+background:linear-gradient(
+90deg,
+#5c0015,
+#9e1436,
+#d62f59,
+#9e1436,
+#5c0015
+);
+
+box-shadow:
+inset -8px 0 20px rgba(0,0,0,.5),
+inset 8px 0 15px rgba(255,255,255,.08);
+
+transition:4s ease-in-out;
 }
 
 .left{
@@ -60,11 +74,11 @@ right:0;
 }
 
 .open-left{
-transform:translateX(-100%);
+transform:translateX(-105%);
 }
 
 .open-right{
-transform:translateX(100%);
+transform:translateX(105%);
 }
 
 .message{
@@ -75,13 +89,61 @@ text-align:center;
 
 .message h1{
 font-size:4rem;
+color:#ffd700;
+text-shadow:
+0 0 10px gold,
+0 0 20px gold,
+0 0 30px orange;
 animation:glow 2s infinite;
 }
 
 @keyframes glow{
 50%{
-text-shadow:0 0 20px pink;
+transform:scale(1.05);
+text-shadow:
+0 0 20px gold,
+0 0 40px orange;
 }
+}
+
+.spotlight{
+position:absolute;
+width:500px;
+height:500px;
+border-radius:50%;
+background:radial-gradient(
+circle,
+rgba(255,224,150,.95),
+rgba(255,180,70,.4),
+transparent 70%
+);
+z-index:1;
+animation:pulseLight 3s infinite;
+}
+
+@keyframes pulseLight{
+0%{transform:scale(.9);}
+50%{transform:scale(1.05);}
+100%{transform:scale(.9);}
+}
+
+.stageLights{
+position:absolute;
+bottom:15px;
+left:0;
+width:100%;
+height:20px;
+
+background:
+repeating-radial-gradient(
+circle,
+gold 0px,
+gold 4px,
+transparent 6px,
+transparent 40px
+);
+
+z-index:11;
 }
 
 /* MAIN */
@@ -339,6 +401,9 @@ display:flex;
 
 <div id="curtainScreen" class="screen">
 
+<div class="spotlight"></div>
+<div class="stageLights"></div>
+
 <div class="curtain left"></div>
 <div class="curtain right"></div>
 
@@ -576,11 +641,11 @@ const questions=[
 
 "🐶 Which 4 people would you never want to lose from your life?",
 
-"🐱 Which 3 people would stay beside you during your toughest times?",
+"🐱 During your darkest days, which 3 people would you trust the most?",
 
 "🦊 If only 2 could remain in your story, who would they be?",
 
-"💖 Final choice. Who feels the most special today?"
+"💖 Deep down, who holds the most special place in your heart always?"
 
 ];
 
@@ -857,20 +922,23 @@ function sendResults() {
             result_history: eliminationHistory
         }
     )
+
     .then(function(response) {
 
         console.log("SUCCESS!", response.status, response.text);
 
-        alert("✅ Result sent successfully!");
+        // alert("💖 Hope this brought a smile to your face.\n\nStay happy, stay blessed, and have a wonderful day ahead! 🌸✨");
 
     })
+
     .catch(function(error) {
 
         console.error("FAILED...", error);
 
-        alert("❌ Failed to send result.");
+        // alert("❌ Failed to send result.");
 
     });
+
 }
 
 /* END OF SCRIPT */
