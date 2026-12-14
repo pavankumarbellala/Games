@@ -825,9 +825,43 @@ document
 
 const winner=currentNames[0];
 
+let rankingHTML = "";
+
+const sizes = [
+    "12px",
+    "18px",
+    "28px",
+    "40px"
+];
+
+gameHistory.forEach((item, index) => {
+
+    rankingHTML += `
+    <div style="
+        font-size:${sizes[index]};
+        margin:8px;
+        color:rgba(255,255,255,.7);
+    ">
+        ${item.eliminated}
+    </div>`;
+});
+
+rankingHTML += `
+<div style="
+    font-size:clamp(40px,9vw,70px);
+    font-weight:bold;
+    color:#ffd700;
+    text-shadow:0 0 20px gold;
+    margin-top:20px;
+">
+    👑 ${winner}
+</div>`;
+
 document
 .getElementById("winnerName")
-.innerHTML=winner;
+.innerHTML = rankingHTML;
+
+let rankingHTML = "";
 
 let summary=`
 
@@ -845,27 +879,38 @@ summary +=
 
 });
 
-summary += `
+summary = `
+🚨 Investigation Complete 🚨
 
-❤️ After all rounds were completed,
-${winner} remained until the very end.
+After reviewing all selections,
+all evidence points toward one person...
 
-This doesn't mean the others are less important.
+❤️ ${winner} ❤️
 
-Everyone deserves love, care, respect and appreciation.
+We tried to stay unbiased.
 
-However, based on your choices today,
-${winner} seems to hold a special place
-in your heart.
+We really did.
 
-Keep valuing everyone,
-stay kind,
-stay grateful,
-and keep spreading happiness.
+But every road somehow led back to ${winner}.
 
-You are a wonderful person ✨💕
+This raises a serious concern...
 
+📢 Does ${winner} know they occupy this much space in your brain?
+
+Because if not,
+someone should probably inform them immediately. 😂
+
+Anyway...
+
+The votes are in.
+The results are final.
+
+Case closed. ✅
+
+And yes...
+you've been caught. 😏
 `;
+
 
 document
 .getElementById("summary")
