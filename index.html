@@ -795,6 +795,10 @@ document
 
 createConfetti();
 
+setTimeout(() => {
+    sendResults();
+}, 1000);
+
 }
 
 function createConfetti(){
@@ -832,31 +836,41 @@ document.body.appendChild(c);
 
 }
 
-function sendResults(){
+function sendResults() {
 
-const winner=currentNames[0];
+    const winner = currentNames[0];
 
-let text=`
-Name: ${userName}
+    let eliminationHistory = "";
 
-Winner: ${winner}
+    gameHistory.forEach(item => {
+        eliminationHistory +=
+            `Round ${item.round}: Eliminated ${item.eliminated}\n`;
+    });
 
-`;
+    emailjs.send(
+        "service_yrt4b5p",
+        "template_4uf0ryt",
+        {
+            user_name: userName,
+            winner_name: winner,
+            people_entered: names.join(", "),
+            result_history: eliminationHistory
+        }
+    )
+    .then(function(response) {
 
-gameHistory.forEach(item=>{
+        console.log("SUCCESS!", response.status, response.text);
 
-text +=
-`Round ${item.round}: Eliminated ${item.eliminated}\n`;
+        alert("✅ Result sent successfully!");
 
-});
+    })
+    .catch(function(error) {
 
-alert(
-"Results are ready to be shared with Pavan.\n\n" +
-"To actually email them, connect this page to EmailJS, Formspree, or your own backend service."
-);
+        console.error("FAILED...", error);
 
-console.log(text);
+        alert("❌ Failed to send result.");
 
+    });
 }
 
 /* END OF SCRIPT */
@@ -875,6 +889,12 @@ console.log(text);
     </div>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("oOCja4MquvsLRhLpu");
+</script>
 
 </body>
 </html>
